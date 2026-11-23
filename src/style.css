@@ -1,0 +1,77 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f6;
+    color: #222;
+    margin: 0;
+    padding: 0;
+}
+nav {
+    background-color: #111;
+    padding: 15px 30px;
+    display: flex;
+    gap: 20px;
+    border-bottom: 4px solid #a855f7; /* Richiamo al viola del MiniDisc Yandhi */
+}
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+nav a:hover {
+    background-color: #a855f7;
+}
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+h1 {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+th {
+    background-color: #111;
+    color: white;
+}
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+input[type="text"], textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 16px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: #111;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.btn:hover { background-color: #333; }
+.btn-danger { background-color: #dc2626; }
+.btn-danger:hover { background-color: #b91c1c; }
+.btn-edit { background-color: #7e22ce; }
+.btn-edit:hover { background-color: #6b21a8; }
