@@ -1,6 +1,9 @@
 <?php
 require_once __DIR__ . '/db.php';
 
+require_once __DIR__ . '/auth.php';
+requireLogin();
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id_da_eliminare'])) {
     deleteTrack($pdo, (int) $_POST['id_da_eliminare']);
     header("Location: index.php");

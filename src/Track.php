@@ -1,5 +1,4 @@
 <?php
-
 class Track {
     public ?int $id;
     public string $titolo;
@@ -15,5 +14,3 @@ class Track {
         $this->notes = $notes;
     }
 }
-
-?>

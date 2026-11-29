@@ -75,3 +75,12 @@ input[type="text"], textarea, select {
 .btn-danger:hover { background-color: #b91c1c; }
 .btn-edit { background-color: #7e22ce; }
 .btn-edit:hover { background-color: #6b21a8; }
+
+input[type="text"], input[type="password"], textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 16px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
