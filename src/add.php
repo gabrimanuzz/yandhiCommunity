@@ -5,13 +5,13 @@ requireLogin();
 require_once __DIR__ . '/db.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $newTrack = new Track(
-        null,
-        trim($_POST['titolo'] ?? ''),
-        trim($_POST['featuring'] ?? ''),
-        trim($_POST['stato_leak'] ?? ''),
-        trim($_POST['note'] ?? '')
-    );
+    $newTrack = new Track([
+        'titolo'     => trim($_POST['titolo'] ?? ''),
+        'featuring'  => trim($_POST['featuring'] ?? ''),
+        'stato_leak' => trim($_POST['stato_leak'] ?? ''),
+        'note'       => trim($_POST['note'] ?? ''),
+        'utente_id'  => (int) $_SESSION['user-id'],
+    ]);
 
     addTrack($pdo, $newTrack);
     header("Location: index.php");

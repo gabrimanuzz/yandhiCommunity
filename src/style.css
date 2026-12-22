@@ -51,14 +51,6 @@ th {
 tr:nth-child(even) {
     background-color: #f9f9f9;
 }
-input[type="text"], textarea, select {
-    width: 100%;
-    padding: 10px;
-    margin: 8px 0 16px 0;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box;
-}
 .btn {
     display: inline-block;
     padding: 10px 16px;
@@ -84,3 +76,18 @@ input[type="text"], input[type="password"], textarea, select {
     border-radius: 4px;
     box-sizing: border-box;
 }
+
+/* Voti */
+.vote-form { display: flex; gap: 6px; margin: 0; }
+.vote-btn {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+}
+.vote-btn:hover { background: #f0f0f0; }
+.vote-up-active { background: #dcfce7; border-color: #15803d; font-weight: bold; }
+.vote-down-active { background: #fee2e2; border-color: #dc2626; font-weight: bold; }
+.vote-count { display: inline-block; margin-right: 8px; white-space: nowrap; }

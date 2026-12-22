@@ -6,13 +6,18 @@ requireLogin();
 
 // 1. Salvataggio delle modifiche
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
-    $updatedTrack = new Track(
-        (int) $_POST['id'],
-        trim($_POST['titolo'] ?? ''),
-        trim($_POST['featuring'] ?? ''),
-        trim($_POST['stato_leak'] ?? ''),
-        trim($_POST['note'] ?? '')
-    );
+    $updatedTrack = new Track([
+        'id'         => (int) $_POST['id'],
+        'titolo'     => trim($_POST['titolo'] ?? ''),
+        'featuring'  => trim($_POST['featuring'] ?? ''),
+        'stato_leak' => trim($_POST['stato_leak'] ?? ''),
+        'note'       => trim($_POST['note'] ?? ''),
+        'utente_id'  => (int) $_SESSION['user-id'],
+    ]);
+    if (!isOwner(getTrackById($pdo, $updatedTrack->id))) {
+        http_response_code(403);
+        exit('Non puoi modificare questa traccia.');
+    }
     updateTrack($pdo, $updatedTrack);
     header("Location: index.php");
     exit;
@@ -22,6 +27,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
 $selectedTrack = null;
 if (isset($_GET['edit_id'])) {
     $selectedTrack = getTrackById($pdo, (int) $_GET['edit_id']);
+    if (!isOwner($selectedTrack)) {
+        http_response_code(403);
+        exit('Non puoi modificare questa traccia.');
+    }
 }
 
 $tracks = getAllTracks($pdo);
@@ -87,7 +96,9 @@ $tracks = getAllTracks($pdo);
                         <td><?= htmlspecialchars($track->featuring) ?></td>
                         <td><?= htmlspecialchars($track->leak_status) ?></td>
                         <td>
-                            <a href="modify.php?edit_id=<?= (int) $track->id ?>" class="btn btn-edit">Modifica</a>
+                            <?php if (isOwner($track)): ?>
+                                <a href="modify.php?edit_id=<?= (int) $track->id ?>" class="btn btn-edit">Modifica</a>
+                            <?php endif; ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>
